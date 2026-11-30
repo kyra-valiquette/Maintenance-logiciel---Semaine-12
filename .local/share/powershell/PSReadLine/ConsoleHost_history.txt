@@ -1,0 +1,415 @@
+az account list
+docker pull ghcr.io/sfostine/petclinic-rest:a15ea3ce75e53f703d76388f9d50e8a11a54292f@sha256:6c45c2a3a8afb0a0b3505283bc997dc8a936187f51a32d3e448e19a822308ac6
+az group create --name rg-etu1234-aci --location canadacentral
+az container create \
+  --resource-group rg-etu1234-aci \
+  --name aci-etu1234 \
+  --image ghcr.io/<votre-compte>/petclinic:latest \
+  --dns-name-label aci-etu1234 \
+  --ports 9966 \
+  --os-type Linux \
+  --cpu 1 \
+az container create \
+  --resource-group rg-etu1234-aci \
+  --name aci-etu1234 \
+  --image ghcr.io/<votre-compte>/petclinic:latest \
+  --registry-login-server ghcr.io \
+  --registry-username <votre-compte-github> \
+  --dns-name-label aci-etu1234 \
+  --ports 9966 \
+  --os-type Linux \
+  --cpu 1 \
+az container create \
+  --resource-group rg-etu1234-aci \
+  --name aci-etu1234 \
+  --image ghcr.io/<votre-compte>/petclinic:latest \
+  --registry-login-server ghcr.io \
+  --registry-username <votre-compte-github> \
+  --dns-name-label aci-etu1234 \
+  --ports 9966 \
+  --os-type Linux \
+  --cpu 1 \
+az container create \
+  --resource-group rg-etu1234-aci \
+  --name aci-etu1234 \
+  --image ghcr.io/<votre-compte>/petclinic:latest \
+  --registry-login-server ghcr.io \
+  --registry-username <votre-compte-github> \
+  --dns-name-label aci-etu1234 \
+  --ports 9966 \
+  --os-type Linux \
+  --cpu 1 \
+docker pull ghcr.io/sfostine/petclinic-rest:a15ea3ce75e53f703d76388f9d50e8a11a54292f@sha256:6c45c2a3a8afb0a0b3505283bc997dc8a936187f51a32d3e448e19a822308ac6
+docker version
+docker info
+sudo systemctl start docker
+kubectl version --client
+az group create \
+  --name rg-kyra \
+  --location canadacentral
+az group create --name rg-kyra --location canadacentral
+az aks create --resource-group rg-kyra --name aks-kyra --node-count 1 --node-vm-size Standard_B2s --generate-ssh-keys
+az account set --subscription "Azure for Students"
+az aks create --resource-group rg-kyra --name aks-kyra --node-count 1 --node-vm-size Standard_B2s --generate-ssh-keys
+az provider register --namespace Microsoft.ContainerInstance
+az provider show --namespace Microsoft.ContainerInstance --query "registrationState"
+az aks create --resource-group rg-kyra --name aks-kyra --node-count 1 --node-vm-size Standard_B2s --generate-ssh-keys
+az provider show --namespace Microsoft.ContainerInstance --query "registrationState"
+az aks create --resource-group rg-kyra --name aks-kyra --node-count 1 --node-vm-size Standard_B2s --generate-ssh-keys
+az provider show --namespace Microsoft.ContainerInstance --query "registrationState"
+az provider register --namespace Microsoft.ContainerService
+az provider show --namespace Microsoft.ContainerService --query "registrationState"
+az aks create --resource-group rg-kyra --name aks-kyra --node-count 1 --node-vm-size Standard_B2s --generate-ssh-keys
+az aks create --resource-group rg-kyra --name aks-kyra --node-count 1 --node-vm-size Standard_B2pls_v2 --generate-ssh-keys
+az aks get-credentials --resource-group rg-kyra --name aks-kyra
+kubectl get nodes
+kubectl get pods -A
+kubectl create deployment petclinic --image=ghcr.io/sfostine/petclinic-rest:a15ea3ce75e53f703d76388f9d50e8a11a54292f
+kubectl get deployments
+kubectl get pods
+kubectl expose deployment petclinic --type=LoadBalancer --port=9966 --target-port=9966
+kubectl get services
+curl http://4.173.231.160:9966
+curl -i http://4.173.231.160:9966/petclinic
+kubectl config view --minify | grep namespace
+kubectl get deployments
+kubectl get services
+@'`
+apiVersion: v1`
+kind: ConfigMap`
+metadata:`
+  name: petclinic-config`
+data:`
+  DATASOURCE_URL: "jdbc:h2:mem:petclinic"`
+  SPRING_PROFILES_ACTIVE: "h2"`
+'@ | Set-Content -Encoding utf8 configmap.yaml
+kubectl apply -f configmap.yaml
+kubectl get configmap petclinic-config
+kubectl describe configmap petclinic-config
+kubectl get deployment petclinic -o jsonpath='{.spec.template.spec.containers[0].image}'
+@'`
+apiVersion: apps/v1`
+kind: Deployment`
+metadata:`
+  name: petclinic`
+spec:`
+  replicas: 1`
+  selector:`
+    matchLabels:`
+      app: petclinic`
+  template:`
+    metadata:`
+      labels:`
+        app: petclinic`
+    spec:`
+      containers:`
+        - name: petclinic`
+          image: ghcr.io/sfostine/petclinic-rest:a15ea3ce75e53f703d76388f9d50e8a11a54292f`
+          ports:`
+            - containerPort: 9966`
+          env:`
+            - name: DATASOURCE_URL`
+              valueFrom:`
+                configMapKeyRef:`
+                  name: petclinic-config`
+                  key: DATASOURCE_URL`
+            - name: SPRING_PROFILES_ACTIVE`
+              valueFrom:`
+                configMapKeyRef:`
+                  name: petclinic-config`
+                  key: SPRING_PROFILES_ACTIVE`
+'@ | Set-Content -Encoding utf8 deployment.yaml
+kubectl apply -f deployment.yaml
+kubectl rollout status deployment/petclinic
+kubectl get pods
+kubectl exec -it petclinic-5c4f4c755b-f4hx9 -- printenv
+kubectl get pods
+kubectl describe pod petclinic-5c4f4c755b-f4hx9
+kubectl logs petclinic-5c4f4c755b-f4hx9 -c petclinic --previous
+kubectl logs petclinic-5c4f4c755b-f4hx9 -c petclinic-rest
+@'`
+apiVersion: apps/v1`
+kind: Deployment`
+metadata:`
+  name: petclinic`
+spec:`
+  replicas: 1`
+  selector:`
+    matchLabels:`
+      app: petclinic`
+  template:`
+    metadata:`
+      labels:`
+        app: petclinic`
+    spec:`
+      containers:`
+        - name: petclinic-rest`
+          image: ghcr.io/sfostine/petclinic-rest:a15ea3ce75e53f703d76388f9d50e8a11a54292f`
+          ports:`
+            - containerPort: 9966`
+          env:`
+            - name: DATASOURCE_URL`
+              valueFrom:`
+                configMapKeyRef:`
+                  name: petclinic-config`
+                  key: DATASOURCE_URL`
+            - name: SPRING_PROFILES_ACTIVE`
+              valueFrom:`
+                configMapKeyRef:`
+                  name: petclinic-config`
+                  key: SPRING_PROFILES_ACTIVE`
+'@ | Set-Content -Encoding utf8 deployment.yaml
+kubectl apply -f deployment.yaml
+kubectl rollout status deployment/petclinic
+kubectl get pods
+kubectl exec -it deployment/petclinic -- printenv
+kubectl get services
+kubectl get pods
+kubectl logs petclinic-6548cbb676-rb67v -c petclinic-rest
+@'`
+apiVersion: v1`
+kind: ConfigMap`
+metadata:`
+  name: petclinic-config`
+data:`
+  DATASOURCE_URL: "jdbc:h2:mem:petclinic"`
+  SPRING_PROFILES_ACTIVE: "h2,spring-data-jpa"`
+'@ | Set-Content -Encoding utf8 configmap.yaml
+kubectl apply -f configmap.yaml
+kubectl rollout restart deployment/petclinic
+kubectl rollout status deployment/petclinic
+kubectl get pods
+kubectl exec -it petclinic-64cfb86775-4dntb -c petclinic-rest -- printenv | Select-String SPRING
+curl http://4.173.231.160:9966/petclinic
+kubectl get pods
+kubectl get services
+curl.exe -i http://4.173.231.160:9966/petclinic
+curl -i http://4.173.231.160:9966/petclinic
+kubectl get secrets
+kubectl describe secret petclinic-db-secret
+helm version
+helm upgrade --install ingress-nginx ingress-nginx ``
+  --repo https://kubernetes.github.io/ingress-nginx ``
+  --namespace ingress-nginx ``
+  --create-namespace ``
+  --set controller.service.annotations."service\.beta\.kubernetes\.io/azure-dns-label-name"=petclinic-etu1234
+kubectl get pods -n ingress-nginx
+kubectl get services -n ingress-nginx
+kubectl get services -n ingress-nginx -w
+kubectl describe service ingress-nginx-controller -n ingress-nginx
+helm upgrade --install ingress-nginx ingress-nginx ``
+  --repo https://kubernetes.github.io/ingress-nginx ``
+  --namespace ingress-nginx ``
+  --create-namespace ``
+  --set controller.service.annotations."service\.beta\.kubernetes\.io/azure-dns-label-name"=petclinic-kyra
+kubectl get services -n ingress-nginx
+az network public-ip list ``
+  --query "[?dnsSettings.domainNameLabel=='petclinic-kyra-2026'].dnsSettings.fqdn" ``
+  -o tsv
+az network public-ip list ``
+  --query "[?dnsSettings.domainNameLabel=='petclinic-kyra'].dnsSettings.fqdn" ``
+  -o tsv
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: petclinic-ingress
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: TON-NOM-DE-DOMAINE
+      http:
+        paths:
+          - path: /petclinic
+            pathType: Prefix
+            backend:
+              service:
+                name: petclinic
+                port:
+nano ingress.yaml
+kubectl apply -f ingress.yaml
+kubectl get ingress
+kubectl describe ingress petclinic-ingress
+curl.exe -i http://petclinic-kyra.canadacentral.cloudapp.azure.com/petclinic
+curl -i http://petclinic-kyra.canadacentral.cloudapp.azure.com/petclinic
+curl http://petclinic-kyra.canadacentral.cloudapp.azure.com/petclinic
+azure.com/petclinic
+kubectl annotate service ingress-nginx-controller -n ingress-nginx ``
+  service.beta.kubernetes.io/azure-load-balancer-health-probe-request-path="/healthz" ``
+  --overwrite
+curl http://petclinic-kyra.canadacentral.cloudapp.azure.com/petclinic
+curl -i http://petclinic-kyra.canadacentral.cloudapp.azure.com/petclinic
+curl.exe -i -L http://petclinic-kyra.canadacentral.cloudapp.azure.com/petclinic
+curl -i -L http://petclinic-kyra.canadacentral.cloudapp.azure.com/petclinic
+kubectl get nodes
+helm create petclinic
+ls
+cd ./petclinic/
+ls
+cd ./templates/
+ls
+Get-ChildItem .\petclinic
+Get-ChildItem .\petclinic\templates
+cd ~
+Get-ChildItem .\petclinic
+Get-ChildItem .\petclinic\templates
+nano .\petclinic\Chart.yaml
+nano .\petclinic\values.yaml
+Get-Content .\petclinic\Chart.yaml
+Get-Content .\petclinic\values.yaml
+nano .\petclinic\Chart.yaml
+nano .\petclinic\values.yaml
+Get-Content .\petclinic\Chart.yaml
+Get-Content .\petclinic\values.yaml
+nano .\petclinic\values.yaml
+@'`
+replicaCount: 2`
+`
+image:`
+  repository: ghcr.io/sfostine/petclinic-rest`
+  tag: a15ea3ce75e53f703d76388f9d50e8a11a54292f`
+  pullPolicy: IfNotPresent`
+`
+service:`
+  type: ClusterIP`
+  port: 9966`
+`
+ingress:`
+  enabled: true`
+  className: nginx`
+  host: petclinic-kyra.canadacentral.cloudapp.azure.com`
+  path: /petclinic`
+`
+database:`
+  datasourceUrl: jdbc:h2:mem:petclinic`
+  profile: h2`
+`
+'@ | Set-Content -Encoding utf8 .\petclinic\values.yaml
+Get-Content .\petclinic\Chart.yaml
+Get-Content .\petclinic\values.yaml
+@'`
+apiVersion: v2`
+name: petclinic`
+description: Chart Helm pour déployer PetClinic sur Kubernetes`
+type: application`
+version: 1.0.0`
+appVersion: "4.0.2"`
+`
+'@ | Set-Content -Encoding utf8 .\petclinic\Chart.yaml
+Get-Content .\petclinic\Chart.yaml
+helm lint .\petclinic
+helm lint ./petclinic
+@'`
+replicaCount: 2`
+`
+'@ | Set-Content -Encoding utf8 .\petclinic\values.yaml
+image:
+  repository: ghcr.io/sfostine/petclinic-rest
+  pullPolicy: IfNotPresent
+  tag: "a15ea3ce75e53f703d76388f9d50e8a11a54292f"
+serviceAccount:
+  create: true
+  automount: true
+  annotations: {}
+  name: ""
+service:
+  type: ClusterIP
+  port: 9966
+ingress:
+  enabled: true
+  className: nginx
+  annotations: {}
+  hosts:
+    - host: petclinic-kyra.canadacentral.cloudapp.azure.com
+      paths:
+        - path: /
+          pathType: Prefix
+Get-Content .\petclinic\values.yaml
+@'`
+replicaCount: 2`
+`
+image:`
+  repository: ghcr.io/sfostine/petclinic-rest`
+  tag: a15ea3ce75e53f703d76388f9d50e8a11a54292f`
+  pullPolicy: IfNotPresent`
+serviceAccount:`
+service:`
+  type: ClusterIP`
+  port: 9966`
+`
+ingress:`
+  enabled: true`
+  className: nginx`
+  host: petclinic-kyra.canadacentral.cloudapp.azure.com`
+  path: /petclinic`
+`
+database:`
+  datasourceUrl: jdbc:h2:mem:petclinic`
+  profile: h2`
+`
+'@ | Set-Content -Encoding utf8 .\petclinic\values.yaml
+  create: true
+  automount: true
+  annotations: {}
+Get-Content .\petclinic\values.yaml
+nano ./petclinic/values.yaml
+Get-Content .\petclinic\values.yaml
+helm lint ./petclinic
+nano ./petclinic/values.yaml
+Get-Content .\petclinic\values.yaml
+helm lint ./petclinic
+nano ./petclinic/values.yaml
+helm lint ./petclinic
+helm template petclinic ./petclinic
+kubectl get all
+kubectl get ingress
+kubectl get configmap
+kubectl get secrets
+Get-Content .\petclinic\templates\deployment.yaml
+Get-Content .\petclinic\templates\service.yaml
+Get-Content .\petclinic\templates\ingress.yaml
+nano .\petclinic\templates\deployment.yaml
+nano ./petclinic/templates/deployment.yaml
+nano ./petclinic/templates/service
+nano ./petclinic/templates/service.yaml
+nano ./petclinic/templates/ingress.yaml
+helm lint ./petclinic
+helm template petclinic ./petclinic
+kubectl get configmap petclinic-config -o yaml
+kubectl describe secret petclinic-db-secret
+helm template petclinic ./petclinic
+kubectl get deployment petclinic -o yaml > deployment-backup.yaml
+kubectl get service petclinic -o yaml > service-backup.yaml
+kubectl get ingress petclinic-ingress -o yaml > ingress-backup.yaml
+kubectl delete deployment petclinic
+kubectl delete service petclinic
+kubectl delete ingress petclinic-ingress
+helm install petclinic ./petclinic
+helm status petclinic
+kubectl get pods
+kubectl get services
+kubectl get ingress
+helm list
+helm history petclinic
+kubectl get deployment petclinic
+helm upgrade petclinic ./petclinic --set replicaCount=3
+kubectl rollout status deployment/petclinic
+kubectl get pods
+helm history petclinic
+helm rollback petclinic 1
+kubectl rollout status deployment/petclinic
+kubectl get pods
+helm history petclinic
+git remote add origin https://github.com/kyra-valiquette/Maintenance-logiciel---Semaine-12.git
+git branch -M main
+git push -u origin main
+git init
+git remote add origin https://github.com/kyra-valiquette/Maintenance-logiciel---Semaine-12.git
+git branch -M main
+git push -u origin main
+git push -u origin master
+git remote add origin https://github.com/kyra-valiquette/Maintenance-logiciel---Semaine-12.git
+git branch -M main
+git push -u origin main
+git remote -v
+git branch
+git add .

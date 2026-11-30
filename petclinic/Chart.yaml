@@ -1,0 +1,7 @@
+apiVersion: v2
+name: petclinic
+description: Chart Helm pour déployer PetClinic sur Kubernetes
+type: application
+version: 1.0.0
+appVersion: "4.0.2"
+

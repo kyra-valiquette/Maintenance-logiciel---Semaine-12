@@ -1,0 +1,16 @@
+replicaCount: 2
+
+image:
+  repository: ghcr.io/sfostine/petclinic-rest
+  tag: a15ea3ce75e53f703d76388f9d50e8a11a54292f
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 9966
+
+ingress:
+  enabled: true
+  className: nginx
+  host: petclinic-kyra.canadacentral.cloudapp.azure.com
+  path: /petclinic

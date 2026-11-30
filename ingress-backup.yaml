@@ -1,0 +1,29 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"networking.k8s.io/v1","kind":"Ingress","metadata":{"annotations":{},"name":"petclinic-ingress","namespace":"default"},"spec":{"ingressClassName":"nginx","rules":[{"host":"petclinic-kyra.canadacentral.cloudapp.azure.com","http":{"paths":[{"backend":{"service":{"name":"petclinic","port":{"number":9966}}},"path":"/petclinic","pathType":"Prefix"}]}}]}}
+  creationTimestamp: "2026-11-30T19:08:01Z"
+  generation: 1
+  name: petclinic-ingress
+  namespace: default
+  resourceVersion: "13525"
+  uid: 2e355cc6-1b2f-4f0f-bea8-a3847deded1f
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: petclinic-kyra.canadacentral.cloudapp.azure.com
+    http:
+      paths:
+      - backend:
+          service:
+            name: petclinic
+            port:
+              number: 9966
+        path: /petclinic
+        pathType: Prefix
+status:
+  loadBalancer:
+    ingress:
+    - ip: 4.229.150.40

@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: petclinic-config
+data:
+  DATASOURCE_URL: "jdbc:h2:mem:petclinic"
+  SPRING_PROFILES_ACTIVE: "h2,spring-data-jpa"
